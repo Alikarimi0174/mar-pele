@@ -4,6 +4,19 @@
 
 زبان رابط فارسی و راست‌به‌چپ است. تمام صفحه‌ها (منو، تخته بازی، تاس و دیالوگ‌ها) با Canvas و ویوهای خود اندروید کشیده شده‌اند و پروژه هیچ کتابخانه‌ی بیرونی ندارد.
 
+## دانلود نسخهٔ آماده
+
+آخرین APK امضاشده (debug) از GitHub Releases قابل دانلود است:
+
+- صفحهٔ انتشارها: https://github.com/Alikarimi0174/mar-pele/releases/latest
+- دانلود مستقیم (v1.0): https://github.com/Alikarimi0174/mar-pele/releases/download/v1.0/app-debug.apk
+
+## ساخت و اجرا (خلاصه)
+
+- **Android Studio:** پوشهٔ پروژه را با File → Open باز کن، Gradle Sync را تأیید کن، یک دستگاه یا امولاتور (API 21+) انتخاب کن و Run را بزن.
+- **خط فرمان:** `export JAVA_HOME="$PWD/.tools/jdk"; export ANDROID_HOME="$PWD/.tools/android-sdk"; ./gradlew assembleDebug` — APK در `app/build/outputs/apk/debug/app-debug.apk`.
+- **آزمون‌ها:** `./gradlew testDebugUnitTest`
+
 ## پیش‌نیاز
 
 - Android Studio (نسخه‌ی Koala یا جدیدتر)
