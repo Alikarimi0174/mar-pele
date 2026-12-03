@@ -1,9 +1,19 @@
 package com.buffy.boardgames.ludo
 
 /**
- * Chooses a move for a computer player: capturing an opponent beats finishing a
- * token, which beats entering the home column, leaving the yard and simply moving
- * the furthest token.
+ * Chooses a move for a computer player by scoring each legal move and picking the
+ * one with the highest score (ties keep the first move in the list).
+ *
+ * Score for a move:
+ *   - base: the move's destination progress (so a further token is preferred),
+ *   - +100 when the token lands in the centre and finishes,
+ *   - +40 when the token enters its home column,
+ *   - +30 when the token leaves the yard (a 6),
+ *   - +60 when the destination holds at least one opponent token (a capture).
+ *
+ * These bonuses are additive, so the documented "priority" is a tendency, not a
+ * strict order: finishing (base 57 + 100) always outranks a capture, and a capture
+ * only outranks the home column when it is far enough along the track.
  */
 object LudoBot {
 
